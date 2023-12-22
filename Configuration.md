@@ -80,7 +80,3 @@ After customizing the configuration file, run the following command to generate 
 ```bash
 MrpackChangelogger -c path/to/config [other args]
 ```
-
-Replace `path/to/config` with the path to your customized configuration file, and provide any other necessary arguments.
-
-Feel free to experiment with different configurations to achieve the desired changelog format.
