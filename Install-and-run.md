@@ -2,54 +2,6 @@ Certainly! Here's a revised version with improved wording and clarity while reta
 
 # Running Mrpack-Changelogger
 
-## Prebuilt Release
-
-### On Windows
-
-1. Navigate to the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest) on GitHub.
-
-2. Download the Windows build from the release tab.
-
-3. Open PowerShell or Command Prompt.
-
-4. Change the directory to where the downloaded file is located.
-
-    ```powershell
-    cd \path\to\downloaded\file
-    ```
-
-5. Execute the program.
-
-    ```powershell
-    .\MrpackChangelogger.exe [args]
-    ```
-
-### On Linux
-
-1. Visit the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest) on GitHub.
-
-2. Download the Linux build from the release tab.
-
-3. Open a terminal.
-
-4. Navigate to the directory containing the downloaded file.
-
-    ```bash
-    cd /path/to/downloaded/file
-    ```
-
-5. Grant execute permissions.
-
-    ```bash
-    chmod +x MrpackChangelogger
-    ```
-
-6. Run the program.
-
-    ```bash
-    ./MrpackChangelogger [args]
-    ```
-
 ## .Py Script
 
 > **Note:** Ensure that Python 3.10+ is installed.
@@ -84,3 +36,53 @@ from MrpackChangelogger import main
 # Your code
 main(old_path, new_path, config_path, changelog_file)  # Last two are optional
 ```
+
+## Prebuilt Release
+
+### On Windows
+
+1. Navigate to the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest) on GitHub.
+
+2. Download the Windows build from the release tab.
+
+3. Open PowerShell or Command Prompt.
+
+4. Change the directory to where the downloaded file is located.
+
+    ```powershell
+    cd \path\to\downloaded\file
+    ```
+
+5. Execute the program.
+
+    ```powershell
+    .\MrpackChangelogger.exe [args]
+    ```
+
+### On Linux (Deprecated - use the py script)
+
+1. Visit the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest) on GitHub.
+
+2. Download the Linux build from the release tab.
+
+3. Open a terminal.
+
+4. Navigate to the directory containing the downloaded file.
+
+    ```bash
+    cd /path/to/downloaded/file
+    ```
+
+5. Grant execute permissions.
+
+    ```bash
+    chmod +x MrpackChangelogger
+    ```
+
+6. Run the program.
+
+    ```bash
+    ./MrpackChangelogger [args]
+    ```
+
+
