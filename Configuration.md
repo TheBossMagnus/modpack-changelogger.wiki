@@ -18,14 +18,14 @@ You have the flexibility to tailor the appearance of the generated changelog usi
 
 The default configuration looks like this:
 
-```json
+```python
 DEFAULT_CONFIG = {
     'check': {
         'added_mods': True,
         'removed_mods': True,
         'updated_mods': True,
         'loader': True,
-        'mc_version': False,
+        'mc_version': False
     },
     'format': {
         'style': 'bullet',
@@ -36,7 +36,7 @@ DEFAULT_CONFIG = {
             'Show Old version': False,
             'Show New version': True
         }
-    },
+    }
 }
 ```
 
