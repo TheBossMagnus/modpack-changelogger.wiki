@@ -1,8 +1,8 @@
-## Customizing Changelog Appearance
+# Customizing Changelog Appearance
 
 You have the flexibility to tailor the appearance of the generated changelog using a JSON configuration file. Follow these steps to create and customize the configuration:
 
-### How to Create a Config File
+## How to Create a Config File
 
 1. Run the following command to generate a new configuration file in the script directory:
 
@@ -14,64 +14,53 @@ You have the flexibility to tailor the appearance of the generated changelog usi
 
 2. Open the generated config file in a text editor to customize the options.
 
-### Config Options
+## Config Options
 
 The default configuration looks like this:
 
 ```json
-{
-    "check": {
-        "added_mods": true,
-        "removed_mods": true,
-        "updated_mods": true,
-        "loader": true,
-        "mc_version": false
+DEFAULT_CONFIG = {
+    'check': {
+        'added_mods': True,
+        'removed_mods': True,
+        'updated_mods': True,
+        'loader': True,
+        'mc_version': False,
     },
-    "format": {
-        "style": "bullet"
-    }
+    'format': {
+        'style': 'bullet',
+        'header':{
+            'header': True,
+            'size': 2,
+            'Name': 'Auto',
+            'Show Old version': False,
+            'Show New version': True
+        }
+    },
 }
 ```
 
-#### Check Section
+### check
 
-- `added_mods`: If set to false, added mods won't be listed in the changelog.
-- `removed_mods`: If set to false, removed mods won't be listed in the changelog.
-- `updated_mods`: If set to false, updated mods won't be listed in the changelog.
-- `loader`: Check if the mod loader has been changed or updated.
-- `mc_version`: Check if the Minecraft version has been changed or updated.
+This section defines what changes should be checked.
 
-#### Format Section
+- `added_mods`: A boolean value. If `true`, the program will check for added mods. Default is `true`.
+- `removed_mods`: A boolean value. If `true`, the program will check for removed mods. Default is `true`.
+- `updated_mods`: A boolean value. If `true`, the program will check for updated mods. Default is `true`.
+- `loader`: A boolean value. If `true`, the program will check for changes in the mod loader. Default is `true`.
+- `mc_version`: A boolean value. If `true`, the program will check for changes in the Minecraft version. Default is `false`.
 
-- `style`: Choose between four different styles:
-  - **bullet:**
-    ```markdown
-    ### Added:
-    - Added_Mod 1
-    - Added_Mod 2
-    ### Removed:
-    - Removed_Mod
-    ### Updated:
-    - Updated_Mod 
-    ```
-  - **comma:**
-    ```markdown
-    - **Added:** Added_Mod_1, Added_Mod_2
-    - **Removed:** Removed_Mod
-    - **Updated:** Updated_Mod
-    ```
-  - **ind_bullet:**
-    ```markdown
-    ## Changes:
-    * Added Added_mod_1
-    * Added Added_mod_2
-    * Removed Removed_mod
-    * Updated Updated_mod
-    ```
-  - **ind_comma:**
-    ```markdown
-    **Changes:** Added Added_Mod_1, Added Added_Mod_2, Updated Updated_Mod, Removed Removed_Mod_1
-    ```
+### format
+
+This section defines the format of the output.
+
+- `style`: A string value. Defines the style of the output. Currently, only 'bullet' style is supported. Default is 'bullet'.
+- `header`: A dictionary that defines the format of the header.
+  - `header`: A boolean value. If `true`, a header will be included in the output. Default is `true`.
+  - `size`: An integer value. Defines the size of the header. Default is `2`.
+  - `Name`: A string value. Defines the name of the modpack. If set to 'Auto', the name will be automatically detected. Default is 'Auto'.
+  - `Show Old version`: A boolean value. If `true`, the old version of the modpack will be included in the header. Default is `false`.
+  - `Show New version`: A boolean value. If `true`, the new version of the modpack will be included in the header. Default is `true`.
 
 ### Applying Config Options
 
