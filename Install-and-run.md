@@ -1,12 +1,12 @@
 Certainly! Here's a revised version with improved wording and clarity while retaining the headers and sections:
 
-# Running Mrpack-Changelogger
+# Running Modpack-Changelogger
 
 ## .Py Script
 
 > **Note:** Ensure that Python 3.10+ is installed.
 
-1. Download the .zip or .tar.gz file from the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest).
+1. Download the .zip or .tar.gz file from the [latest release](https://github.com/TheBossMagnus/Modpack-Changelogger/releases/latest).
 
 2. Extract the archive and open a terminal in the 'src' folder inside it.
 
@@ -18,20 +18,20 @@ Certainly! Here's a revised version with improved wording and clarity while reta
 4. Execute the script.
 
     ```bash
-    python MrpackChangelogger.py [args]
+    python ModpackChangelogger.py [args]
     ```
 
     **Example:**
 
     ```bash
-    python MrpackChangelogger.py --old_path path/to/old/version --new_path path/to/new/version
+    python ModpackChangelogger.py --old_path path/to/old/version --new_path path/to/new/version
     ```
 
 >[!TIP]
-> You can also run MrpackChangelogger in your python script!
+> You can also run ModpackChangelogger in your python script!
 
 ```python
-from MrpackChangelogger import main
+from ModpackChangelogger import main
 
 # Your code
 main(old_path, new_path, config_path, changelog_file)  # Last two are optional
@@ -41,7 +41,7 @@ main(old_path, new_path, config_path, changelog_file)  # Last two are optional
 
 ### On Windows
 
-1. Navigate to the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest) on GitHub.
+1. Navigate to the [latest release](https://github.com/TheBossMagnus/Modpack-Changelogger/releases/latest) on GitHub.
 
 2. Download the Windows build from the release tab.
 
@@ -56,12 +56,12 @@ main(old_path, new_path, config_path, changelog_file)  # Last two are optional
 5. Execute the program.
 
     ```powershell
-    .\MrpackChangelogger.exe [args]
+    .\ModpackChangelogger.exe [args]
     ```
 
 ### On Linux (Deprecated - use the py script)
 
-1. Visit the [latest release](https://github.com/TheBossMagnus/Mrpack-Changelogger/releases/latest) on GitHub.
+1. Visit the [latest release](https://github.com/TheBossMagnus/Modpack-Changelogger/releases/latest) on GitHub.
 
 2. Download the Linux build from the release tab.
 
@@ -76,13 +76,13 @@ main(old_path, new_path, config_path, changelog_file)  # Last two are optional
 5. Grant execute permissions.
 
     ```bash
-    chmod +x MrpackChangelogger
+    chmod +x ModpackChangelogger
     ```
 
 6. Run the program.
 
     ```bash
-    ./MrpackChangelogger [args]
+    ./ModpackChangelogger [args]
     ```
 
 
