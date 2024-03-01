@@ -1,5 +1,3 @@
-Certainly! Here's a revised version with improved wording and clarity while retaining the headers and sections:
-
 # Running Modpack-Changelogger
 
 ## .Py Script
