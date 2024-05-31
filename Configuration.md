@@ -7,7 +7,7 @@ You have the flexibility to tailor the appearance of the generated changelog usi
 1. Run the following command to generate a new configuration file in the script directory:
 
     ```bash
-    MrpackChangelogger -c new
+   Modpack-changelogger -c new
     ```
 
     This will create a new configuration file that you can modify according to your preferences.
@@ -25,16 +25,18 @@ DEFAULT_CONFIG = {
         'removed_mods': True,
         'updated_mods': True,
         'loader': True,
-        'mc_version': False
+        'mc_version': False,
+        'identified_overrides_mods': True,
+        'unidentified_overrides_mods': False
     },
     'format': {
         'style': 'bullet',
         'header':{
-            'header': True,
+            'show_header': True,
             'size': 2,
-            'Name': 'Auto',
-            'Show Old version': False,
-            'Show New version': True
+            'title': 'Auto',
+            'show_old_version_number': False,
+            'show_new_version_number': True
         }
     }
 }
@@ -42,25 +44,27 @@ DEFAULT_CONFIG = {
 
 ### check
 
-This section defines what changes should be checked.
+This section defines what changes should be checked when comparing the pack.
 
-- `added_mods`: A boolean value. If `true`, the program will check for added mods. Default is `true`.
-- `removed_mods`: A boolean value. If `true`, the program will check for removed mods. Default is `true`.
-- `updated_mods`: A boolean value. If `true`, the program will check for updated mods. Default is `true`.
-- `loader`: A boolean value. If `true`, the program will check for changes in the mod loader. Default is `true`.
-- `mc_version`: A boolean value. If `true`, the program will check for changes in the Minecraft version. Default is `false`.
+- `added_mods`: A boolean value. If `true`, the program will check for added mods. The default is `true`.
+- `removed_mods`: A boolean value. If `true`, the program will check for removed mods. The default is `true`.
+- `updated_mods`: A boolean value. If `true`, the program will check for updated mods. The default is `true`.
+- `loader`: A boolean value. If `true`, the program will check for changes in the mod loader. The default is `true`.
+- `mc_version`: A boolean value. If `true`, the program will check for changes in the Minecraft version. The default is `false`.
+- `identified_overrides_mods`: A boolean value. If `true`, the program will try to identify the jar included as overrides and add them to the changelog if it succeeds, they will have their project name on Modrinth. The default is `true`.
+- `unidentified_overrides_mods`: A boolean value. If `true`, the program will try to identify the jar included as overrides and add them to the changelog even if it fails, they will have their filename (like `modname.jar`). The default is `false`.
 
 ### format
 
 This section defines the format of the output.
 
-- `style`: A string value. Defines the style of the output. Currently, only 'bullet' style is supported. Default is 'bullet'.
+- `style`: A string value. Defines the style of the output. Currently, only 'bullet' style is supported. The default is 'bullet'.
 - `header`: A dictionary that defines the format of the header.
-  - `header`: A boolean value. If `true`, a header will be included in the output. Default is `true`.
-  - `size`: An integer value. Defines the size of the header. Default is `2`.
-  - `Name`: A string value. Defines the name of the modpack. If set to 'Auto', the name will be automatically detected. Default is 'Auto'.
-  - `Show Old version`: A boolean value. If `true`, the old version of the modpack will be included in the header. Default is `false`.
-  - `Show New version`: A boolean value. If `true`, the new version of the modpack will be included in the header. Default is `true`.
+  - `header`: A boolean value. If `true`, a header will be included in the output. The default is `true`.
+  - `size`: An integer value. Defines the size of the header. The default is `2`.
+  - `name`: A string value. Defines the name of the modpack. If set to 'Auto', the name will be automatically detected. The default is 'Auto'.
+  - `show_new_version_number`: A boolean value. If `true`, the old version of the modpack will be included in the header. The default is `false`.
+  - `show_new_version_number`: A boolean value. If `true`, the new version of the modpack will be included in the header. The default is `true`.
 
 ### Applying Config Options
 
