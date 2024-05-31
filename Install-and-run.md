@@ -1,4 +1,23 @@
 # Running Modpack-Changelogger
+## PIP package
+> **Note:** Ensure that Python 3.10+ and pip are installed.
+1. Install the package 
+```bash
+pip install modpack-changelogger 
+```
+2. Run it (you might need to restart the shell)
+
+```bash
+modpack-changelogger --old_path path/to/old/pack --new_path path/to/new/pack
+```
+
+>[!TIP]
+> ## You can also run ModpackChangelogger in your Python script!
+ ```python
+ from modpack-changelogger import generate_changelog
+ generate_changelog(old_path, new_path, config_path, changelog_file)  # Last two are optional
+ ```
+
 
 ## .Py Script
 
@@ -22,24 +41,13 @@
     **Example:**
 
     ```bash
-    python ModpackChangelogger.py --old_path path/to/old/version --new_path path/to/new/version
+    python ModpackChangelogger.py --old_path path/to/old/pack --new_path path/to/new/pack
     ```
 
->[!TIP]
-> You can also run ModpackChangelogger in your python script!
 
-```python
-from ModpackChangelogger import main
+### On Windows exe wrapper
 
-# Your code
-main(old_path, new_path, config_path, changelog_file)  # Last two are optional
-```
-
-## Prebuilt Release
-
-### On Windows
-
-1. Navigate to the [latest release](https://github.com/TheBossMagnus/Modpack-Changelogger/releases/latest) on GitHub.
+1. On GitHub, Navigate to the [latest release](https://github.com/TheBossMagnus/Modpack-Changelogger/releases/latest).
 
 2. Download the Windows build from the release tab.
 
@@ -56,31 +64,4 @@ main(old_path, new_path, config_path, changelog_file)  # Last two are optional
     ```powershell
     .\ModpackChangelogger.exe [args]
     ```
-
-### On Linux (Deprecated - use the py script)
-
-1. Visit the [latest release](https://github.com/TheBossMagnus/Modpack-Changelogger/releases/latest) on GitHub.
-
-2. Download the Linux build from the release tab.
-
-3. Open a terminal.
-
-4. Navigate to the directory containing the downloaded file.
-
-    ```bash
-    cd /path/to/downloaded/file
-    ```
-
-5. Grant execute permissions.
-
-    ```bash
-    chmod +x ModpackChangelogger
-    ```
-
-6. Run the program.
-
-    ```bash
-    ./ModpackChangelogger [args]
-    ```
-
 
