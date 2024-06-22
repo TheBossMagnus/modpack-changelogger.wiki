@@ -18,25 +18,25 @@ You have the flexibility to tailor the appearance of the generated changelog usi
 
 The default configuration looks like this:
 
-```python
-DEFAULT_CONFIG = {
-    'check': {
-        'added_mods': True,
-        'removed_mods': True,
-        'updated_mods': True,
-        'loader': True,
-        'mc_version': False,
-        'identified_overrides_mods': True,
-        'unidentified_overrides_mods': False
+```json
+{
+    "check": {
+        "added_mods": true,
+        "removed_mods": true,
+        "updated_mods": true,
+        "loader": true,
+        "mc_version": false,
+        "identified_overrides_mods": true,
+        "unidentified_overrides_mods": false
     },
-    'format': {
-        'style': 'bullet',
-        'header':{
-            'show_header': True,
-            'size': 2,
-            'title': 'Auto',
-            'show_old_version_number': False,
-            'show_new_version_number': True
+    "format": {
+        "style": "bullet",
+        "header": {
+            "show_header": true,
+            "size": 2,
+            "title": "Auto",
+            "show_old_version_number": false,
+            "show_new_version_number": true
         }
     }
 }
