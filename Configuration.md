@@ -60,7 +60,7 @@ This section defines what changes should be checked when comparing the pack.
 
 This section defines the format of the output.
 
-- `style`: A string value. Defines the style of the output. Currently, only 'bullet' style is supported. The default is 'bullet'.
+- `style`: A string value. Defines the style of the output. The default is 'bullet'.
 - `header`: A dictionary that defines the format of the header.
   - `header`: A boolean value. If `true`, a header will be included in the output. The default is `true`.
   - `size`: An integer value. Defines the size of the header. The default is `2`.
