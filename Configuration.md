@@ -26,6 +26,7 @@ The default configuration looks like this:
         "updated_mods": true,
         "loader": true,
         "mc_version": false,
+        "config": false,
         "identified_overrides_mods": true,
         "unidentified_overrides_mods": false
     },
@@ -51,6 +52,7 @@ This section defines what changes should be checked when comparing the pack.
 - `updated_mods`: A boolean value. If `true`, the program will check for updated mods. The default is `true`.
 - `loader`: A boolean value. If `true`, the program will check for changes in the mod loader. The default is `true`.
 - `mc_version`: A boolean value. If `true`, the program will check for changes in the Minecraft version. The default is `false`.
+- `config`: A boolean value. If `true`, the program will check for changes in the included config folders. The default is `false`.
 - `identified_overrides_mods`: A boolean value. If `true`, the program will try to identify the jar included as overrides and add them to the changelog if it succeeds, they will have their project name on Modrinth. The default is `true`.
 - `unidentified_overrides_mods`: A boolean value. If `true`, the program will try to identify the jar included as overrides and add them to the changelog even if it fails, they will have their filename (like `modname.jar`). The default is `false`.
 
