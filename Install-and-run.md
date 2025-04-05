@@ -14,7 +14,7 @@ modpack-changelogger --old_path path/to/old/pack --new_path path/to/new/pack
 >[!TIP]
 > ## You can also run ModpackChangelogger in your Python script!
  ```python
- from modpack-changelogger import generate_changelog
+ from modpack_changelogger import compare_packs
  generate_changelog(old_path, new_path, config_path, changelog_file)  # Last two are optional
  ```
 
