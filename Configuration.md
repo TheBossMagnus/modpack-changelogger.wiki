@@ -1,77 +1,79 @@
-# Customizing Changelog Appearance
+## Configuration Structure
 
-You have the flexibility to tailor the appearance of the generated changelog using a JSON configuration file. Follow these steps to create and customize the configuration:
+The configuration system is based on a json config.
 
-## How to Create a Config File
+## Check Options
 
-1. Run the following command to generate a new configuration file in the script directory:
+The `check` section determines which types of changes are analyzed and written in the generated changelog:
 
-    ```bash
-   Modpack-changelogger -c new
-    ```
+### Mod Changes
+- **added_mods**: Include mods that were added (default: true)
+- **removed_mods**: Include mods that were removed (default: true)  
+- **updated_mods**: Include mods that were updated (default: true)
 
-    This will create a new configuration file that you can modify according to your preferences.
+### System Changes
+- **loader**: Include mod loader changes like Forge or Fabric updates (default: true)
+- **mc_version**: Include Minecraft version changes (default: false)
+- **config**: Include configuration (/config dir) file changes (default: false)
+- **script**: Include [CraftTweak script](https://docs.blamejared.com/) changes (default: false)
 
-2. Open the generated config file in a text editor to customize the options.
+### Override Handling
+> [!note]
+> Overrides are mode mauly added as jar. Via their hash it's possible to determinate the project if said jar has been uploaded to Modrinth.
+- **identified_overrides_mods**: Include override mods that can be identified (default: true)
+- **unidentified_overrides_mods**: Include override mods that cannot be identified. The raw jar name will be used (default: false)
 
-## Config Options
+## Format Options
 
-The default configuration looks like this:
+The `format` section controls how the changelog is presented and styled.
 
-```json
-{
-    "check": {
-        "added_mods": true,
-        "removed_mods": true,
-        "updated_mods": true,
-        "loader": true,
-        "mc_version": false,
-        "config": false,
-        "identified_overrides_mods": true,
-        "unidentified_overrides_mods": false
-    },
-    "format": {
-        "style": "bullet",
-        "header": {
-            "show_header": true,
-            "size": 2,
-            "title": "Auto",
-            "show_old_version_number": false,
-            "show_new_version_number": true
-        }
-    }
-}
+### Style Types
+
+Four different output styles are available:
+
+#### Bullet Style (Default)
+Creates organized sections with bullet points for each category:
+```
+### Added:
+- Mod Name 1
+- Mod Name 2
+
+### Removed:
+- Mod Name 3
+
+### Updated:
+- Mod Name 4
 ```
 
-### check
-
-This section defines what changes should be checked when comparing the pack.
-
-- `added_mods`: A boolean value. If `true`, the program will check for added mods. The default is `true`.
-- `removed_mods`: A boolean value. If `true`, the program will check for removed mods. The default is `true`.
-- `updated_mods`: A boolean value. If `true`, the program will check for updated mods. The default is `true`.
-- `loader`: A boolean value. If `true`, the program will check for changes in the mod loader. The default is `true`.
-- `mc_version`: A boolean value. If `true`, the program will check for changes in the Minecraft version. The default is `false`.
-- `config`: A boolean value. If `true`, the program will check for changes in the included config folders. The default is `false`.
-- `identified_overrides_mods`: A boolean value. If `true`, the program will try to identify the jar included as overrides and add them to the changelog if it succeeds, they will have their project name on Modrinth. The default is `true`.
-- `unidentified_overrides_mods`: A boolean value. If `true`, the program will try to identify the jar included as overrides and add them to the changelog even if it fails, they will have their filename (like `modname.jar`). The default is `false`.
-
-### format
-
-This section defines the format of the output.
-
-- `style`: A string value. Defines the style of the output. The default is 'bullet'.
-- `header`: A dictionary that defines the format of the header.
-  - `header`: A boolean value. If `true`, a header will be included in the output. The default is `true`.
-  - `size`: An integer value. Defines the size of the header. The default is `2`.
-  - `name`: A string value. Defines the name of the modpack. If set to 'Auto', the name will be automatically detected. The default is 'Auto'.
-  - `show_new_version_number`: A boolean value. If `true`, the old version of the modpack will be included in the header. The default is `false`.
-  - `show_new_version_number`: A boolean value. If `true`, the new version of the modpack will be included in the header. The default is `true`.
-
-### Applying Config Options
-
-After customizing the configuration file, run the following command to generate the changelog using your specified options:
-
-```bash
-MrpackChangelogger -c path/to/config [other args]
+#### Comma Style  
+Lists changes in comma-separated format:
 ```
+- Added: Mod Name 1, Mod Name 2
+- Removed: Mod Name 3
+- Updated: Mod Name 4
+```
+
+#### Individual Bullet Style
+Each change gets its own bullet point:
+```
+- Added Mod Name 1
+- Added Mod Name 2
+- Removed Mod Name 3
+- Updated Mod Name 4
+```
+
+#### Individual Comma Style
+All changes in a single paragraph with comma separation:
+```
+**Changes:** Added Mod Name 1, Added Mod Name 2, Removed Mod Name 3, Updated Mod Name 4
+```
+
+### Header Configuration
+
+Headers can be customized with several options:
+
+- **show_header**: Whether to include a header (default: true)
+- **size**: Header level from 1-6, corresponding to markdown # symbols (default: 2)
+- **title**: Header text - use "auto" for automatic modpack name or specify custom text (default: "auto")
+- **show_old_version_number**: Include the old version in header (default: false)
+- **show_new_version_number**: Include the new version in header (default: true)
