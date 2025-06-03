@@ -1,23 +1,62 @@
-## Running from cli
-* `-o`, `--old`: Specify the first pack to compare.
-* `-n`, `--new`: Specify the pack to compare against.
-* `-c`, --config: Use a config file
-    * `new` creates a new one.
-* `-f`, `--file`: Specify the output file for the changelog
-    * `console` prints the changelog to the console.
-* `-v`, --version: Print the version number
->[!WARNING]
-> `-n` becomes mandatory when `-o` is specified and vice versa
+## Command Structure
 
+### Main Command
 
-## Running as a module/function
-```python
-generate_changelog(old_pack, new_pack, config, changelog_file)
+The main command accepts several options for changelog generation:
+
+- `-v, --version`: Show the version and exit
+- `-o, --old`: First pack to compare (mandatory for changelog generation)
+- `-n, --new`: The pack to compare against (mandatory for changelog generation)  
+- `-c, --config`: Use a custom configuration file
+- `-f, --file`: Specify the output file for the changelog
+- `-h`, `--help`, ,`-?`: print this help message.
+
+### Subcommands
+
+#### newconfig
+
+Creates a new default configuration file in the current directory called `config.json` with default settings.
+## Special Output Modes
+
+The CLI supports several special output modes through the `--file` parameter :
+
+- `unformatted`: Returns raw data tuples instead of formatted markdown
+- `formatted`: Returns formatted markdown as a string without writing to file
+- `console`: Prints the formatted changelog directly to the console
+
+## Usage Examples
+
+### Basic Changelog Generation
+
+```bash
+modpack-changelogger --old old_pack.mrpack --new new_pack.mrpack
 ```
-* `old_pack`: string of the path of the first pack to compare
-* `new_pack`: string of the path of the pack to compare against
-* `config`: string of the path of the config file, non uses the default config
-* `changelog_file`: string of the path of the output file for the changelog. None will write the changelog to a file named Changelog.md in the working dir
-    * `console` prints the changelog to the console.
-    * `unformatted` returns 3 arrays (added, updated and removed elements)
-    * `formatted` returns a string containing the already made changelog
+
+This generates a `Changelog.md` file by default.
+
+### Custom Output File
+
+```bash
+modpack-changelogger --old old_pack.mrpack --new new_pack.mrpack --file my_changelog.md
+```
+
+### Using Configuration File and print to console
+
+```bash
+modpack-changelogger --old old_pack.mrpack --new new_pack.mrpack --config my_config.json -f console
+```
+
+### Creating Configuration File
+
+```bash
+modpack-changelogger newconfig
+```
+
+### Version Information
+
+```bash
+modpack-changelogger --version
+```
+
+
+
